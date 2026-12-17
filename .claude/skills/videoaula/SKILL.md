@@ -56,4 +56,4 @@ O mesmo fluxo, com estas diferenças:
 
 ## Voz
 
-`voz/voz.wav` é a gravação de referência e não vem no repositório. Se faltar, peça ao usuário para colocá-la na pasta antes da etapa 2; nunca a envie ao Git. Leia `voz/LEIA-ME.md`: use a voz só dentro do que a pessoa autorizou e avise no vídeo ou na página que a narração foi gerada por IA.
+`voz/voz.wav` é a gravação de referência e vem no repositório com a autorização da pessoa gravada. Se for trocada por outra voz, não envie a nova ao Git sem a autorização de quem foi gravado. Leia `voz/LEIA-ME.md`: use a voz só dentro do que a pessoa autorizou e avise no vídeo ou na página que a narração foi gerada por IA.

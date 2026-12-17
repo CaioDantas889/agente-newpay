@@ -7,7 +7,7 @@ Cria videoaulas narradas em português, com animação sincronizada à fala e vo
 **Precisa de:** Claude Code, Python 3.10+, Google Chrome e uma conta Google (para gerar a voz no Colab grátis).
 
 1. Clone este repositório e abra a pasta no Claude Code.
-2. Coloque a gravação de referência em `.claude/skills/videoaula/voz/voz.wav`. Ela não vem no repositório, por privacidade.
+2. A voz de referência já vem em `.claude/skills/videoaula/voz/voz.wav`, com a autorização da pessoa gravada. Para usar outra, substitua o arquivo.
 3. Digite `/videoaula` e o tema. Exemplo: `/videoaula o que é um LLM?`
 
 Para usar em qualquer projeto, copie `.claude/skills/videoaula` para `~/.claude/skills/`.

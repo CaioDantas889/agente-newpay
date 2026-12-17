@@ -1,6 +1,6 @@
 # Voz de referência
 
-**A gravação não vem no repositório.** Peça o arquivo a quem cuida da skill e salve nesta pasta como `voz.wav`. O Git está configurado para ignorá-lo.
+**A gravação vem no repositório com a autorização da pessoa gravada.** Ela serve para narrar as videoaulas desta skill; não a use para outros fins.
 
 `voz.wav` é a gravação usada para clonar a voz da narração: WAV mono, 10 a 15 segundos, uma pessoa só, sem música nem ruído.
 

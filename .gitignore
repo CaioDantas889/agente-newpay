@@ -4,8 +4,9 @@ lessons/*/nar/
 lessons/*/revisao/
 lessons/*/*.zip
 
-# gravação de referência: nunca publicar
+# áudios ficam fora do Git, exceto a gravação de referência autorizada
 .claude/skills/videoaula/voz/*
 !.claude/skills/videoaula/voz/LEIA-ME.md
 *.wav
 narracao-*.zip
+!.claude/skills/videoaula/voz/voz.wav
