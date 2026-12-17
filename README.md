@@ -1,1 +1,17 @@
 # agente-newpay
+
+## Skill `videoaula`
+
+Cria videoaulas narradas em português, com animação sincronizada à fala e voz clonada.
+
+**Precisa de:** Claude Code, Python 3.10+, Google Chrome e uma conta Google (para gerar a voz no Colab grátis).
+
+1. Clone este repositório e abra a pasta no Claude Code.
+2. Coloque a gravação de referência em `.claude/skills/videoaula/voz/voz.wav`. Ela não vem no repositório, por privacidade.
+3. Digite `/videoaula` e o tema. Exemplo: `/videoaula o que é um LLM?`
+
+Para usar em qualquer projeto, copie `.claude/skills/videoaula` para `~/.claude/skills/`.
+
+No Windows, se o clone falhar com "Filename too long", use `git clone -c core.longpaths=true <endereço>`.
+
+Baseada na skill `video-lesson` de [ganeko-skills](https://github.com/YudiG12/ganeko-skills), de Yudi Ganeko (licença MIT, em `.claude/skills/videoaula/LICENSE-ganeko-skills`). A voz usa o [Chatterbox](https://github.com/resemble-ai/chatterbox).

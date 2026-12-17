@@ -1,0 +1,221 @@
+{
+ "title": "O que é um LLM?",
+ "sub": "Como o Claude e o ChatGPT escrevem. Narração com voz gerada por IA, com autorização.",
+ "lang": "pt",
+ "falar": {
+  "ChatGPT": "chat gê pê tê",
+  "GPT-3": "gê pê tê três",
+  "LLM": "éle éle ême",
+  "Claude": "Clód",
+  "tokens": "tôquens",
+  "token": "tôquen"
+ },
+ "num": [
+  [
+   "cento e setenta e cinco bilhões",
+   "175 bilhões"
+  ],
+  [
+   "dois mil e vinte",
+   "2020"
+  ],
+  [
+   "setenta por cento",
+   "70"
+  ],
+  [
+   "quente, vinte",
+   "quente, 20"
+  ],
+  [
+   "caro, dez",
+   "caro, 10"
+  ],
+  [
+   "das sete às dezenove",
+   "das 7 às 19"
+  ],
+  [
+   "das oito às treze",
+   "das 8 às 13"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Imagine a padaria da Rita."
+  },
+  {
+   "id": "a2",
+   "text": "Os clientes mandam mensagem o dia todo. Então ela monta um robô pra responder."
+  },
+  {
+   "id": "a3",
+   "text": "O robô segue uma regra: se a mensagem tem a palavra horário, ele manda o horário da padaria."
+  },
+  {
+   "id": "a4",
+   "text": "Um cliente pergunta: qual o horário de vocês?"
+  },
+  {
+   "id": "a5",
+   "text": "O robô responde: das sete às dezenove. Perfeito.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "text": "Agora chega outra mensagem: tá aberto amanhã cedo?"
+  },
+  {
+   "id": "b2",
+   "text": "A palavra horário não aparece. O robô não entende."
+  },
+  {
+   "id": "b3",
+   "text": "E mais uma: qual o horário do ônibus que passa aí?"
+  },
+  {
+   "id": "b4",
+   "text": "A palavra aparece. E o robô manda o horário da padaria. Errado.",
+   "concept": true
+  },
+  {
+   "id": "b5",
+   "text": "O problema é que a regra compara letras. Ela não olha o sentido da frase."
+  },
+  {
+   "id": "b6",
+   "text": "A Rita pode criar mais regras: aberto, abre, funciona, fecha."
+  },
+  {
+   "id": "b7",
+   "text": "Mas sempre vai existir outro jeito de perguntar. Ninguém consegue escrever todos à mão.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "text": "E se, em vez de receber regras, o programa aprendesse lendo?"
+  },
+  {
+   "id": "c2",
+   "text": "Uma quantidade enorme de texto, de todo tipo."
+  },
+  {
+   "id": "c3",
+   "text": "Esse programa existe. É o LLM: um modelo de linguagem grande.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "text": "É a tecnologia por trás do Claude e do ChatGPT."
+  },
+  {
+   "id": "d1",
+   "text": "E o que ele faz, no fundo, é prever o próximo pedaço do texto."
+  },
+  {
+   "id": "d2",
+   "text": "Veja com esta frase: o pão saiu."
+  },
+  {
+   "id": "d3",
+   "text": "O modelo dá uma chance pra cada continuação possível."
+  },
+  {
+   "id": "d4",
+   "text": "Num exemplo inventado: do, setenta por cento. Quente, vinte. Caro, dez."
+  },
+  {
+   "id": "d5",
+   "text": "Ele escolhe uma: do."
+  },
+  {
+   "id": "d6",
+   "text": "Junta ao texto, e prevê de novo: forno."
+  },
+  {
+   "id": "d7",
+   "text": "E de novo: quentinho."
+  },
+  {
+   "id": "d8",
+   "text": "Um pedaço de cada vez, até o texto ficar pronto.",
+   "concept": true
+  },
+  {
+   "id": "d9",
+   "text": "Esses pedaços se chamam tokens. Um token pode ser uma palavra inteira, ou só parte dela.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "text": "Mas como ele aprende a prever bem? Em duas fases."
+  },
+  {
+   "id": "e2",
+   "text": "A primeira é o pré-treino. Ele lê um texto e tenta adivinhar o que vem depois."
+  },
+  {
+   "id": "e3",
+   "text": "Quando erra, ajusta seus números internos, os parâmetros."
+  },
+  {
+   "id": "e3b",
+   "text": "O GPT-3, de dois mil e vinte, tinha cento e setenta e cinco bilhões deles.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "text": "Com isso, ele lida com muitos jeitos de perguntar. A Rita não precisa mais de uma regra pra cada um.",
+   "concept": true
+  },
+  {
+   "id": "e5",
+   "text": "Só que esse modelo ainda só continua texto. Uma pergunta pode virar uma lista de perguntas."
+  },
+  {
+   "id": "e6",
+   "text": "A segunda fase é o ajuste fino. Pessoas mostram boas respostas, e avaliam as do modelo."
+  },
+  {
+   "id": "e7",
+   "text": "Assim, ele aprende a responder.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "text": "Falta uma coisa. O modelo não conhece a padaria da Rita."
+  },
+  {
+   "id": "f2",
+   "text": "Se alguém pergunta do feriado, ele pode inventar: sim, das oito às treze."
+  },
+  {
+   "id": "f3",
+   "text": "Soa bem. Mas é falso. Isso se chama alucinação.",
+   "concept": true
+  },
+  {
+   "id": "f4",
+   "text": "Por isso, a ficha da padaria vai junto com a pergunta. É o contexto."
+  },
+  {
+   "id": "f5",
+   "text": "A ficha diz: feriado, fechado. E a resposta sai certa: não abrimos no feriado."
+  },
+  {
+   "id": "f6",
+   "text": "O contexto reduz o erro, mas não elimina. Se for importante, confira.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "text": "Numa frase:"
+  },
+  {
+   "id": "g2",
+   "text": "um LLM aprende com muito texto, e escreve um pedaço de cada vez.",
+   "concept": true
+  }
+ ]
+}
