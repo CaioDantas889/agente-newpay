@@ -108,7 +108,7 @@ def chrome():
     for c in [os.environ.get("CHROME"),r"C:\Program Files\Google\Chrome\Application\chrome.exe",r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe","/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",shutil.which("google-chrome"),shutil.which("chromium")]:
         if c and Path(c).exists(): return c
     sys.exit("Google Chrome não encontrado; defina a variável CHROME")
-RECEBE={"video.mp4","poster.jpg","log.txt","sync.txt"}
+RECEBE={"video.mp4","quadros.png","poster.jpg","log.txt","sync.txt"}
 def servidor(A,T):
     FOTOS={f.name:f for f in (A/"imagens").glob("*") if f.suffix.lower() in (".png",".jpg",".jpeg",".webp")}
     tipos={".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".html":"text/html",".js":"text/javascript",".wav":"audio/wav",".mp4":"video/mp4"}
@@ -135,6 +135,7 @@ def abre(T,url,espera,limite):
         while not (T/espera).exists():
             if time.time()-ant>20: sys.exit("o PC suspendeu durante a gravação: deixe a tampa aberta e o carregador ligado, e rode de novo")
             ant=time.time()
+            if espera!="log.txt" and (T/"log.txt").exists() and (T/"log.txt").read_text("utf8").startswith("ERR"): sys.exit("erro na cena: "+(T/"log.txt").read_text("utf8"))
             if ant>fim: sys.exit(f"o Chrome não terminou a tempo ({espera})"+(": "+(T/"log.txt").read_text("utf8") if (T/"log.txt").exists() else ""))
             time.sleep(.5)
     finally: p.terminate(); p.wait(20)
@@ -146,10 +147,7 @@ def quadros(A,*_):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         T=Path(t); u=servidor(A,T); i=0
         while i*56<end:
-            f=R/f"quadros-{i+1}.png"; f.unlink(missing_ok=True)
-            subprocess.run([chrome(),"--headless=new",f"--user-data-dir={T/'perfil'}","--hide-scrollbars","--virtual-time-budget=15000","--window-size=1920,1890",f"--screenshot={f}",f"{u}?sheet={i*56+1}&step=2&n=28"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=120)
-            print(f if f.exists() else f"falhou: {f}"); i+=1
-            if (T/"log.txt").exists(): sys.exit("erro na cena: "+(T/"log.txt").read_text("utf8"))
+            f=R/f"quadros-{i+1}.png"; shutil.copy(abre(T,f"{u}?sheet={i*56+1}&step=2&n=28","quadros.png",120),f); print(f); i+=1
 
 def gravar(A,*_):
     end=fim_de(A); print(f"não feche a tampa do notebook: leva uns {end/60+1:.0f} minutos",flush=True)
