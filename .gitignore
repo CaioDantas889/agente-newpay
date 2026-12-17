@@ -7,3 +7,5 @@ lessons/*/*.zip
 # gravação de referência: nunca publicar
 .claude/skills/videoaula/voz/*
 !.claude/skills/videoaula/voz/LEIA-ME.md
+*.wav
+narracao-*.zip
