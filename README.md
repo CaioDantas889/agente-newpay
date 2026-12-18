@@ -4,7 +4,7 @@
 
 Cria videoaulas narradas em português, com animação sincronizada à fala e voz clonada.
 
-**Precisa de:** Claude Code, Python 3.10+, Google Chrome e uma conta Google (para gerar a voz no Colab grátis).
+**Precisa de:** Claude Code, Python 3.10+, Google Chrome e uma conta Google. O Claude gera a voz sozinho no Colab, que é grátis; com a extensão [Claude in Chrome](https://claude.ai/chrome) ele usa o seu Chrome, e você só faz login no Google se for pedido.
 
 1. Clone este repositório e abra a pasta no Claude Code.
 2. A voz de referência já vem em `.claude/skills/videoaula/voz/voz.wav`, com a autorização da pessoa gravada. Para usar outra, substitua o arquivo.

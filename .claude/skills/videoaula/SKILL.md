@@ -18,15 +18,9 @@ Nos comandos, `S` é a pasta desta skill. Rode com `python -X utf8 S/scripts/vid
    - `num`: pares `[por extenso, em algarismos]`, para a conferência automática não reprovar números.
    - Mostre o roteiro ao usuário antes de gerar a voz: mudar depois obriga a refazer a narração.
 
-2. **Voz** → `pacote` cria `narracao-entrada.zip`. O usuário então, no navegador dele:
-   1. abre https://colab.research.google.com e envia `colab/gerar-narracao.ipynb` (Arquivo > Fazer upload de notebook);
-   2. confere a GPU T4 e clica em Executar tudo;
-   3. envia o `narracao-entrada.zip` quando for pedido e recebe o `narracao-pronta.zip`.
+2. **Voz** → rode `pacote`, que cria `narracao-entrada.zip`. **Você mesmo gera a voz no Colab**, pelo navegador; não passe essa tarefa ao usuário. Siga "Gerar a voz no Colab", abaixo. Sem Colab, `narrar` gera neste PC; sem placa de vídeo, conte uns 15 s de espera por segundo de áudio.
 
-   Login e envio do arquivo são feitos pelo usuário. Medido uma vez, para 3 minutos de vídeo: cerca de 11 minutos no total.
-   Sem Colab, `narrar` gera neste PC; sem placa de vídeo, conte uns 15 s de espera por segundo de áudio.
-
-3. **Montar** → `montar lessons/<slug> <narracao-pronta.zip>` (sem o zip, se usou `narrar`). Cria `audio.wav`, `words.json` e `data.js`. Trechos marcados com ATENÇÃO precisam ser ouvidos.
+3. **Montar** → `montar lessons/<slug> <narracao-pronta.zip>` (com o arquivo que o Colab baixou, ou sem o zip se usou `narrar`; `montar` recusa narração de outro roteiro). Cria `audio.wav`, `words.json` e `data.js`. Trechos marcados com ATENÇÃO precisam ser ouvidos.
 
 4. **Cena** → `cena.js`. Leia antes o `exemplo/o-que-e-um-llm/cena.js` inteiro e as funções de `modelo/motor.html`.
    - Defina `function scene(t)` (limpa a tela e desenha o instante `t`, em 1920x1080) e `const CAPA=()=>tempo` para a capa.
@@ -53,6 +47,21 @@ O mesmo fluxo, com estas diferenças:
 4. **Telas reais:** salve as capturas em `lessons/<slug>/imagens/` e use `foto(t,'tela.png',x,y,largura,de,ate,{zoom:[[tempo,x,y,largura]],marca:[[de,ate,x,y,larg,alt]]})`, com posições em frações de 0 a 1 da imagem. Aproxime no detalhe quando a narração falar dele.
 5. **Sigilo:** use dados fictícios nas telas. Antes de gravar, confira cada imagem e o roteiro: nada de senhas, chaves, dados de clientes ou endereços internos. O roteiro vai para o Google quando a voz é gerada no Colab; se for confidencial, pergunte antes ou use `narrar`.
 6. **Validar** o roteiro com quem conhece o sistema antes de gerar a voz.
+
+## Gerar a voz no Colab
+
+Medido em dezembro de 2026: uns 7 a 11 minutos para 3 minutos de vídeo, metade disso instalando o programa.
+
+1. **Peça uma vez, em uma mensagem só:** permissão para usar o Chrome do usuário (Claude in Chrome); se ele não tiver, use o navegador do aplicativo. Peça também o OK para enviar o roteiro e a gravação da voz ao Google Colab, se ainda não foi dado nesta conversa. Explique que o resto você faz sozinho.
+2. Abra https://colab.research.google.com. Se pedir login, peça ao usuário para entrar na conta Google; nunca digite a senha.
+3. Clique em **Fazer upload de notebook** e coloque `S/colab/gerar-narracao.ipynb` no campo de arquivo da janela (procure `type="file"`; não clique em "Procurar", que abre a janela do Windows). O notebook já pede GPU T4.
+4. Abra o painel **Arquivos** (ícone de pasta, à esquerda) e coloque `narracao-entrada.zip` no campo de arquivo do painel. Feche o aviso de arquivos temporários com OK. O notebook usa esse arquivo e não espera o botão "Escolher arquivos".
+5. Clique em **Executar tudo**. Se o Colab avisar que o notebook não é do Google, confira se é o `gerar-narracao.ipynb` que você enviou e clique em Executar mesmo assim. Se faltar GPU, mude em Ambiente de execução > Alterar o tipo > T4.
+6. Acompanhe a saída da etapa 3 a cada 1 ou 2 minutos, até aparecer `PRONTO`. Nota abaixo de 0,96 é normal: o programa tenta de novo sozinho.
+7. A etapa 4 baixa `narracao-pronta.zip`. No Chrome dele, o arquivo vai direto para Downloads. No navegador do aplicativo, abre a janela "Salvar como" do Windows: peça ao usuário para clicar em Salvar na pasta Downloads. Para saber quando chegou, procure em Downloads o `narracao-pronta*.zip` mais novo, criado depois que você começou e com `check.json` dentro.
+8. Siga para `montar` sem perguntar nada. Se algo travar por mais de 5 minutos, tire um print, diga o que viu e proponha `narrar` como alternativa.
+
+O usuário só faz login, se pedido, e o clique em Salvar, se aparecer. Não feche a aba do Colab antes de o arquivo chegar.
 
 ## Voz
 
