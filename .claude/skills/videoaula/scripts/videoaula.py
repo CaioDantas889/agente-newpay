@@ -153,6 +153,8 @@ def gravar(A,*_):
     end=fim_de(A); print(f"não feche a tampa do notebook: leva uns {end/60+1:.0f} minutos",flush=True)
     if os.name=="nt":  # impede a suspensão por inatividade enquanto este programa roda
         import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+    elif sys.platform=="darwin" and shutil.which("caffeinate"):  # no Mac, o caffeinate segura o sono até este programa terminar
+        subprocess.Popen(["caffeinate","-dimsw",str(os.getpid())])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         T=Path(t); u=servidor(A,T); shutil.copy(abre(T,u+"?poster","poster.jpg",60),A/"poster.jpg")
         for k in (1,2,3):

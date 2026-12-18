@@ -3,9 +3,9 @@ name: videoaula
 description: Cria uma videoaula narrada em português (animação sincronizada com a fala, voz clonada com autorização) sobre um tema, link, PDF ou texto. Use para "videoaula", "vídeo aula", "aula em vídeo", "explica em vídeo" ou "faz um vídeo sobre…", e para explicar em vídeo um sistema, app ou processo criado pela própria equipe.
 ---
 
-Gera um vídeo que explica **um conceito** com uma cena animada contínua, sincronizada palavra por palavra com a narração. Funciona no Windows, com Python 3.10+ e Google Chrome, sem ffmpeg. Tudo vai para `lessons/<slug>/`.
+Gera um vídeo que explica **um conceito** com uma cena animada contínua, sincronizada palavra por palavra com a narração. Funciona no Windows e no Mac, com Python 3.10+ e Google Chrome, sem ffmpeg. Tudo vai para `lessons/<slug>/`.
 
-Nos comandos, `S` é a pasta desta skill. Rode com `python -X utf8 S/scripts/videoaula.py <etapa> lessons/<slug>`.
+Nos comandos, `S` é a pasta desta skill. Rode com `python -X utf8 S/scripts/videoaula.py <etapa> lessons/<slug>`; no Mac e no Linux, use `python3` no lugar de `python`.
 
 ## Etapas
 

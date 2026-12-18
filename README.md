@@ -10,7 +10,7 @@ Cria videoaulas narradas em português, com animação sincronizada à fala e vo
 2. A voz de referência já vem em `.claude/skills/videoaula/voz/voz.wav`, com a autorização da pessoa gravada. Para usar outra, substitua o arquivo.
 3. Digite `/videoaula` e o tema. Exemplo: `/videoaula o que é um LLM?`
 
-Para usar em qualquer projeto, copie `.claude/skills/videoaula` para `~/.claude/skills/`.
+Para usar em qualquer pasta, copie `.claude/skills/videoaula` para `~/.claude/skills/`. No Mac, no Terminal: `mkdir -p ~/.claude/skills && cp -R ~/agente-newpay/.claude/skills/videoaula ~/.claude/skills/`
 
 No Windows, se o clone falhar com "Filename too long", use `git clone -c core.longpaths=true <endereço>`.
 
